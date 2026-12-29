@@ -87,11 +87,11 @@ export function decodeUplink(input: Input): Output {
         return { errors: ["Invalid payload length (not a multiple of 7 bytes)."] };
     }
 
-    let soilTemperature_C: number;
-    let soilMoisture_pct: number;
-    let soilEC_mScm: number;
-    let battery_pct: number;
-    let intervalMinutes: number;
+    let soilTemperature_C: number | undefined = undefined;
+    let soilMoisture_pct: number | undefined = undefined;
+    let soilEC_mScm: number | undefined = undefined;
+    let battery_pct: number | undefined = undefined;
+    let intervalMinutes: number | undefined = undefined;
 
     for (let i = 0; i < usable; i += 7) {
         // const channel = bytes[i]; // channel available but not needed
