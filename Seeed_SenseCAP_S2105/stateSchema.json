@@ -1,0 +1,103 @@
+{
+    "type": "object",
+    "properties": {
+        "soilTemperature_C": {
+            "type": "number",
+            "title": "Soil Temperature (ºC)",
+            "description": "Indicates the thermal state of the soil, important for seed germination, root development, and microbial activity. Agronomic interest usually ~0 °C (frozen) up to ~40 °C (hot soil surface).",
+            "minimum": -40,
+            "maximum": 80,
+            "$uiSchemaObject": {
+                "security": "normal"
+            }
+        },
+        "soilMoisture_pct": {
+            "type": "number",
+            "title": "Soil Moisture (VWC)",
+            "description": "Percentage of soil volume occupied by water.",
+            "minimum": 0,
+            "maximum": 100,
+            "$uiSchemaObject": {
+                "security": "normal"
+            }
+        },
+        "soilEC_mScm": {
+            "type": "number",
+            "title": "Soil Electrical Conductivity (mS/cm)",
+            "description": "Reflects salinity of the soil solution. High salinity can restrict plant growth.",
+            "minimum": 0,
+            "maximum": 23,
+            "$uiSchemaObject": {
+                "security": "normal"
+            }
+        },
+        "battery_pct": {
+            "type": "number",
+            "title": "Battery level (%)",
+            "description": "Remaining battery level of the device.",
+            "minimum": 0,
+            "maximum": 100,
+            "$uiSchemaObject": {
+                "security": "normal"
+            }
+        },
+        "intervalMinutes": {
+            "type": "number",
+            "title": "Reporting interval (minutes)",
+            "description": "Reporting interval, i.e. how often the device transmits data.",
+            "minimum": 5,
+            "maximum": 60,
+            "$uiSchemaObject": {
+                "security": "normal"
+            }
+        },
+        "plantCondition": {
+            "type": "string",
+            "title": "Plant Condition",
+            "description": "Represents the overall condition of the monitored plant based on soil moisture, temperature, and salinity (EC) values reported by the sensor.",
+            "$uiSchemaObject": {
+                "enumLabels": [
+                    {
+                        "value": "OK",
+                        "label": "OK"
+                    },
+                    {
+                        "value": "NEEDS_WATER",
+                        "label": "NEEDS WATER"
+                    },
+                    {
+                        "value": "TOO_WET",
+                        "label": "TOO WET"
+                    },
+                    {
+                        "value": "COLD_STRESS",
+                        "label": "COLD STRESS"
+                    },
+                    {
+                        "value": "HEAT_STRESS",
+                        "label": "HEAT STRESS"
+                    },
+                    {
+                        "value": "HIGH_SALINITY",
+                        "label": "HIGH SALINITY"
+                    },
+                    {
+                        "value": "NEEDS_FERTILIZER",
+                        "label": "NEEDS FERTILIZER"
+                    }
+                ],
+                "security": "normal"
+            },
+            "enum": [
+                "OK",
+                "NEEDS_WATER",
+                "TOO_WET",
+                "COLD_STRESS",
+                "HEAT_STRESS",
+                "HIGH_SALINITY",
+                "NEEDS_FERTILIZER"
+            ]
+        }
+    },
+    "required": []
+}

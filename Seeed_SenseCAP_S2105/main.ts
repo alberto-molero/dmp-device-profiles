@@ -1,0 +1,40 @@
+import { decodeUplink } from "codec";
+import { evaluatePlantCondition } from "plantCondition";
+
+interface OrbiWanMsg {
+    dataFrame: string;
+    port: number;
+}
+
+if (args.event === "OnData") {
+    const { dataFrame, port: fPort }: OrbiWanMsg = args.messages[0]?.object 
+        ?? JSON.parse(hostApiSync("toString", args.messages[0]?.octets ?? [], "utf8"));
+
+    const bytes = dataFrame.match(/.{1,2}/g)?.map(byte => parseInt(byte, 16)) ?? [];
+
+    const { data } = decodeUplink({ bytes, fPort });
+
+    if (data) {
+        const { soilTemperature_C, soilMoisture_pct, soilEC_mScm, battery_pct, intervalMinutes } = data;
+        const plantCondition = evaluatePlantCondition(soilMoisture_pct, soilTemperature_C, soilEC_mScm);
+
+        result.state = {
+            plantCondition,
+            soilTemperature_C,
+            soilMoisture_pct,
+            soilEC_mScm,
+            battery_pct,
+            intervalMinutes,
+        };
+
+        result.upstream = [ { type: "object", object: data } ];
+
+        // The device should send at least an uplink every hour
+        result.idleTimeoutAfterSeconds = 1 * 60 * 60;
+
+        result.operationalStatus = "normal";
+        result.touch = true;
+    }
+} else if (args.event === "OnIdleTimeout") {
+    result.operationalStatus = "error";
+}
